@@ -2,12 +2,29 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axiosclient from "./utils/axiosclient";
 import { getApiErrorMessage } from "./utils/formatters";
 
+const saveToken = (token) => {
+  try {
+    if (token) localStorage.setItem("quehub_token", token);
+  } catch {
+    // Ignore storage access errors
+  }
+};
+
+const clearToken = () => {
+  try {
+    localStorage.removeItem("quehub_token");
+  } catch {
+    // Ignore storage access errors
+  }
+};
+
 // REGISTER
 export const registerUser = createAsyncThunk(
   "auth/register",
   async (userdata, { rejectWithValue }) => {
     try {
       const response = await axiosclient.post("/user/register", userdata);
+      saveToken(response.data.token);
       return response.data.user;
     } catch (error) {
       return rejectWithValue(getApiErrorMessage(error, "Registration failed."));
@@ -21,6 +38,7 @@ export const loginUser = createAsyncThunk(
   async (credentials, { rejectWithValue }) => {
     try {
       const response = await axiosclient.post("/user/login", credentials);
+      saveToken(response.data.token);
       return response.data.user;
     } catch (error) {
       return rejectWithValue(getApiErrorMessage(error, "Login failed."));
@@ -36,6 +54,9 @@ export const checkUser = createAsyncThunk(
       const response = await axiosclient.get("/user/check");
       return response.data.user;
     } catch (error) {
+      if (error?.response?.status === 401) {
+        clearToken();
+      }
       return rejectWithValue(
         getApiErrorMessage(error, "No active session.")
       );
@@ -49,8 +70,10 @@ export const logoutUser = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       await axiosclient.post("/user/logout");
+      clearToken();
       return null;
     } catch (error) {
+      clearToken();
       // Clear local session even if server token already expired
       if (error?.response?.status === 401) {
         return null;
