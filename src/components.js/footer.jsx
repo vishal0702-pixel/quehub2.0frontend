@@ -1,55 +1,70 @@
+import { Link } from "react-router-dom";
+import { GraduationCap } from "lucide-react";
+import { FaGithub, FaLinkedin, FaInstagram, FaTwitter } from "react-icons/fa";
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <>
-      <div className="bg-black text-white py-10">
-        {/* Title */}
-        <div className="text-4xl font-bold text-center mb-8">
-          CONTACT US
+    <footer className="bg-white border-t border-slate-200 text-slate-600">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+          <div>
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center">
+                <GraduationCap className="w-4 h-4" />
+              </div>
+              <span className="text-lg font-extrabold tracking-tight text-slate-900">
+                Que<span className="text-indigo-600">HUB</span>
+              </span>
+            </Link>
+            <p className="mt-2 text-sm text-slate-500 max-w-sm">
+              Your unified academic hub for notes, PYQs, video lectures, and AI-powered
+              doubt resolution.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 text-sm font-medium">
+            <Link to="/" className="hover:text-indigo-600 transition-colors">
+              Home
+            </Link>
+            <Link to="/year" className="hover:text-indigo-600 transition-colors">
+              Resources
+            </Link>
+            <Link to="/ai/chat" className="hover:text-indigo-600 transition-colors">
+              Neo AI Tutor
+            </Link>
+            <Link to="/login" className="hover:text-indigo-600 transition-colors">
+              Log in
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {[
+              { icon: FaTwitter, label: "Twitter", href: "https://twitter.com" },
+              { icon: FaLinkedin, label: "LinkedIn", href: "https://linkedin.com" },
+              { icon: FaInstagram, label: "Instagram", href: "https://instagram.com" },
+              { icon: FaGithub, label: "GitHub", href: "https://github.com" },
+            ].map(({ icon: Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 hover:bg-indigo-50 flex items-center justify-center transition-colors"
+              >
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
         </div>
 
-        {/* Social Icons */}
-        <div className="flex justify-center items-center gap-12">
-          {/* Twitter */}
-          <div className="flex flex-col items-center">
-            <img
-              className="rounded-full w-[100px] h-[100px] object-cover hover:scale-110    transition-all duration-500 ease-out"
-              src="https://img.freepik.com/free-vector/twitter-logo-design_1035-8934.jpg?t=st=1754940939~exp=1754944539~hmac=945476058f5f776380d8f2a91fac8f10f2f0d0735238bbeb8256343af603971d&w=740"
-              alt="Twitter"
-            />
-            <a href="#">Twitter</a>
-          </div>
-
-          {/* LinkedIn */}
-          <div className="flex flex-col items-center">
-            <img
-              className="rounded-full w-[100px] h-[100px] object-cover hover:scale-110   transition-all duration-500 ease-out"
-              src="https://img.freepik.com/free-psd/social-media-logo-design_23-2151299455.jpg?t=st=1754941168~exp=1754944768~hmac=823f456db429bf7fefc69794386139db7912e51f0cff532f0dd6357a301a0d71&w=740"
-              alt="LinkedIn"
-            />
-            <a href="#">LinkedIn</a>
-          </div>
-
-          {/* WhatsApp */}
-          <div className="flex flex-col items-center">
-            <img
-              className="rounded-full w-[100px] h-[100px] object-cover hover:scale-110   transition-all duration-500 ease-out"
-              src="https://img.freepik.com/premium-photo/whatsapp-application-green-logo-icon-3d-render-white-background_41204-7055.jpg?ga=GA1.1.1722521065.1748547731&semt=ais_hybrid&w=740&q=80"
-              alt="WhatsApp"
-            />
-            <a href="#">WhatsApp</a>
-          </div>
-
-          {/* Instagram */}
-          <div className="flex flex-col items-center">
-            <img
-              className="rounded-full w-[100px] h-[100px] object-cover hover:scale-110   transition-all duration-500 ease-out"
-              src="https://img.freepik.com/free-vector/instagram-vector-social-media-icon-7-june-2021-bangkok-thailand_53876-136728.jpg?ga=GA1.1.1722521065.1748547731&semt=ais_hybrid&w=740&q=80"
-              alt="Instagram"
-            />
-            <a href="#">Instagram</a>
-          </div>
+        <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+          <span>© {year} QueHUB. All rights reserved.</span>
+          <span>Made for college &amp; engineering students.</span>
         </div>
       </div>
-    </>
+    </footer>
   );
 }

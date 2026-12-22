@@ -1,15 +1,16 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axiosclient from "./utils/axiosclient";
+import { getApiErrorMessage } from "./utils/formatters";
 
 // REGISTER
 export const registerUser = createAsyncThunk(
   "auth/register",
   async (userdata, { rejectWithValue }) => {
     try {
-      const response = await axiosclient.post("user/register", userdata);
+      const response = await axiosclient.post("/user/register", userdata);
       return response.data.user;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(getApiErrorMessage(error, "Registration failed."));
     }
   }
 );
@@ -19,10 +20,10 @@ export const loginUser = createAsyncThunk(
   "auth/login",
   async (credentials, { rejectWithValue }) => {
     try {
-      const response = await axiosclient.post("user/login", credentials);
+      const response = await axiosclient.post("/user/login", credentials);
       return response.data.user;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(getApiErrorMessage(error, "Login failed."));
     }
   }
 );
@@ -32,10 +33,12 @@ export const checkUser = createAsyncThunk(
   "auth/check",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axiosclient.get("user/check");
+      const response = await axiosclient.get("/user/check");
       return response.data.user;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      return rejectWithValue(
+        getApiErrorMessage(error, "No active session.")
+      );
     }
   }
 );
@@ -45,10 +48,14 @@ export const logoutUser = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
     try {
-      await axiosclient.post("user/logout");
+      await axiosclient.post("/user/logout");
       return null;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      // Clear local session even if server token already expired
+      if (error?.response?.status === 401) {
+        return null;
+      }
+      return rejectWithValue(getApiErrorMessage(error, "Logout failed."));
     }
   }
 );
@@ -59,10 +66,15 @@ const authslice = createSlice({
   initialState: {
     user: null,
     loading: false,
+    authChecked: false,
     isAuthenticated: false,
     error: null,
   },
-  reducers: {},
+  reducers: {
+    clearAuthError: (state) => {
+      state.error = null;
+    },
+  },
   extraReducers: (builder) => {
     builder
       // REGISTER
@@ -72,12 +84,14 @@ const authslice = createSlice({
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.loading = false;
+        state.authChecked = true;
         state.error = null;
         state.isAuthenticated = !!action.payload;
         state.user = action.payload;
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;
+        state.authChecked = true;
         state.error = action.payload;
         state.isAuthenticated = false;
         state.user = null;
@@ -90,12 +104,14 @@ const authslice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
+        state.authChecked = true;
         state.error = null;
-        state.isAuthenticated = true;
+        state.isAuthenticated = !!action.payload;
         state.user = action.payload;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
+        state.authChecked = true;
         state.error = action.payload;
         state.isAuthenticated = false;
         state.user = null;
@@ -103,18 +119,17 @@ const authslice = createSlice({
 
       // CHECK
       .addCase(checkUser.pending, (state) => {
-        state.loading = true;
         state.error = null;
       })
       .addCase(checkUser.fulfilled, (state, action) => {
-        state.loading = false;
+        state.authChecked = true;
         state.error = null;
-        state.isAuthenticated = true;
+        state.isAuthenticated = !!action.payload;
         state.user = action.payload;
       })
-      .addCase(checkUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
+      .addCase(checkUser.rejected, (state) => {
+        state.authChecked = true;
+        state.error = null;
         state.isAuthenticated = false;
         state.user = null;
       })
@@ -133,8 +148,11 @@ const authslice = createSlice({
       .addCase(logoutUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+        state.isAuthenticated = false;
+        state.user = null;
       });
   },
 });
 
+export const { clearAuthError } = authslice.actions;
 export default authslice.reducer;

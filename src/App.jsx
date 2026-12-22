@@ -1,30 +1,16 @@
-import  React, { createElement }  from  "react" ;
-import ReactDOM, { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { Provider } from "react-redux";
 import Home from "./components.js/home";
-import { BrowserRouter} from "react-router";
-import { Provider } from 'react-redux'
 import { store } from "./store/store";
 
-
-
-
-function App (){
-
-
-return (
-    
-<> 
-<Provider store = {store}>
-<BrowserRouter><Home></Home></BrowserRouter>
-</Provider> 
-</>
-)
-
-
-
+function App() {
+  return (
+    <Provider store={store}>
+      <BrowserRouter>
+        <Home />
+      </BrowserRouter>
+    </Provider>
+  );
 }
 
-
-
-
-export  default App ;
+export default App;

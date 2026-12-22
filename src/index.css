@@ -1,12 +1,21 @@
 @import "tailwindcss";
-@plugin "daisyui";
-
-@keyframes borderGradient {
-  0% { border-color: rgb(253, 90, 171); } /* pink-500 light */
-  50% { border-color: rgb(99, 32, 255); } /* violet-500 light */
-  100% { border-color: rgb(255, 255, 255); } /* back to pink */
+@plugin "daisyui" {
+  themes: light --default;
 }
-   
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
 
 @keyframes gradientBackground {
   0% {
@@ -20,10 +29,10 @@
   }
 }
 
-.signup , .login{
-  background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #ff4fa7);
-  background-size: 400% 400%;
-  animation: gradientBackground 10s ease infinite;
+.auth-bg {
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 45%, #fdf2f8 100%);
+  background-size: 200% 200%;
+  animation: gradientBackground 14s ease infinite;
 }
 
 /* Hide scrollbar for Chrome, Safari, Opera */
@@ -31,8 +40,8 @@
   display: none;
 }
 
-/* Hide scrollbar for IE, Edge */
+/* Hide scrollbar for IE, Edge, Firefox */
 .hide-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

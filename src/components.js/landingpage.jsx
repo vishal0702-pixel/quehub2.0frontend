@@ -1,225 +1,228 @@
-import Featuressection from "./features";
-import About from "./about";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import {
+  CheckCircle2,
+  BookOpen,
+  FileText,
+  Users,
+  Sparkles,
+  ArrowRight,
+  GraduationCap,
+} from "lucide-react";
+import Navbar from "./navbar";
 import Footer from "./footer";
-import { useDispatch, useSelector } from "react-redux";
-import { useState, useEffect, useRef } from "react";
-import { CheckCircle, BookOpen, FileText, Users, Sparkles } from "lucide-react";
-import { useNavigate } from "react-router";
-import { logoutUser } from "../authsllice";
 
 export default function Landingpage() {
   const { user, isAuthenticated } = useSelector((state) => state.auth);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const location = useLocation();
 
-  const toggleDropdown = () => setDropdownOpen((prev) => !prev);
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [logoutUser]);
-
-  const handlelogout = () => {
-    dispatch(logoutUser());
-    navigate("/login");
+  const scrollToSection = (sectionId) => {
+    if (sectionId === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace("#", "");
+      setTimeout(() => scrollToSection(targetId), 50);
+    }
+  }, [location.hash]);
+
   return (
-    <>
-      {/* Background */}
-      <div className="relative min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-black text-white overflow-hidden">
-        {/* Navbar */}
-        <header className="relative z-10 max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
-          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-pink-500 bg-clip-text text-transparent">
-            ?QueHUB
-          </h1>
+    <div id="home" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <Navbar onSectionNavigate={scrollToSection} />
 
-          <nav className="flex items-center gap-6 text-sm font-medium">
-            {["Home", "About", "Features"].map((item) => (
-              <button
-                key={item}
-                className="hover:text-indigo-400 transition-colors duration-200"
-              >
-                {item}
-              </button>
-            ))}
-          </nav>
-
-          <div className="relative flex items-center gap-4" ref={dropdownRef}>
-            {!isAuthenticated ? (
-              <>
-                <a
-                  href="/register"
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 transition-colors text-white font-medium"
-                >
-                  Sign Up
-                </a>
-                <a
-                  href="/login"
-                  className="px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 transition-colors text-white font-medium"
-                >
-                  Login
-                </a>
-              </>
-            ) : (
-              <div className="relative">
-                <button
-                  onClick={toggleDropdown}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 transition-colors text-white font-medium flex items-center gap-1"
-                >
-                  {user.firstname} ▾
-                </button>
-                {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-40 bg-gray-800 text-white rounded-lg shadow-lg border border-gray-700">
-                    <button
-                      onClick={handlelogout}
-                      className="w-full text-left px-4 py-2 hover:bg-gray-700 transition-colors"
-                    >
-                      Logout
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </header>
-
+      <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative z-10 text-center py-28">
-          <h2 className="text-6xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-r from-indigo-400 via-pink-500 to-purple-500 bg-clip-text text-transparent">
-              ?QueHUB
-            </span>
-          </h2>
-          <p className="mt-6 text-lg text-gray-300 max-w-2xl mx-auto">
-            Why search around when everything you need is right here?  
-            Discover notes, PYQs, and resources in one hub.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-6">
-            {/* ✅ Redirect to Year Selection Page */}
-            <button
-              onClick={() => navigate("/year")}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-pink-500 hover:opacity-90 transition font-semibold shadow-md"
-            >
-              Get Started
-            </button>
+        <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/80 via-white to-slate-50 border-b border-slate-200/70">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[48rem] h-[24rem] rounded-full bg-gradient-to-r from-indigo-200/40 via-violet-200/40 to-pink-200/40 blur-3xl"
+          />
 
-            {/* 🌟 AI Study Buddy Button */}
-            <button
-              onClick={() => navigate("/ai/chat")}
-              className="relative group px-10 py-4 rounded-full font-bold text-lg text-white 
-                         bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500
-                         shadow-[0_0_20px_rgba(236,72,153,0.5)]
-                         transition-transform duration-300 hover:scale-105 overflow-hidden"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-yellow-300 animate-pulse" />
-                Meet <span className="text-yellow-300">Neo</span> – Your AI Study Buddy 🚀
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-200 text-indigo-700 text-xs sm:text-sm font-medium shadow-xs mb-6">
+              <GraduationCap className="w-4 h-4" />
+              {isAuthenticated && user?.firstname
+                ? `Welcome back, ${user.firstname}! Ready to study?`
+                : "Built for Engineering & College Students"}
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Everything you need to ace exams,{" "}
+              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent">
+                all in one hub.
               </span>
+            </h1>
 
-              {/* Sparkle animation layer */}
-              <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.3),transparent_70%)] animate-pulse"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-[shine_2s_linear_infinite]"></div>
+            <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+              Stop searching through scattered links and folders. Access organized
+              year-wise subjects, chapter notes, video tutorials, past year question
+              papers (PYQs), and instant help from your AI Study Buddy.
+            </p>
 
-              <style>
-                {`
-                @keyframes shine {
-                  0% { transform: translateX(-100%); }
-                  100% { transform: translateX(100%); }
-                }
-                `}
-              </style>
-            </button>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigate("/year")}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm hover:shadow-md transition-all cursor-pointer"
+              >
+                Explore Resources
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate("/ai/chat")}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold shadow-xs transition-all cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-indigo-600" />
+                Ask Neo AI Tutor
+              </button>
+            </div>
+
+            {/* Highlights Strip */}
+            <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+              {[
+                { label: "Academic Years", value: "1st – 4th" },
+                { label: "Study Format", value: "Notes & Videos" },
+                { label: "Exam Prep", value: "PYQ Archive" },
+                { label: "Doubt Support", value: "24/7 AI Tutor" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="bg-white/90 border border-slate-200 rounded-xl px-4 py-3.5 shadow-xs"
+                >
+                  <p className="text-base sm:text-lg font-bold text-slate-900">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Features Section */}
-        <section className="max-w-7xl mx-auto px-6 py-20">
-          <h3 className="text-3xl font-bold text-center mb-14">
-            Why Choose <span className="text-indigo-400">?QueHUB</span>?
-          </h3>
-          <div className="grid md:grid-cols-3 gap-10">
+        <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Features
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">
+              Why choose <span className="text-indigo-600">QueHUB</span>?
+            </h2>
+            <p className="mt-3 text-slate-600">
+              A clean, distraction-free workspace designed to keep your exam preparation
+              fast, structured, and effective.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
             {[
               {
-                icon: <BookOpen className="w-10 h-10 text-indigo-400" />,
-                title: "Organized Notes",
-                desc: "Access structured and cleanly formatted study notes tailored to your needs.",
+                icon: <BookOpen className="w-6 h-6 text-indigo-600" />,
+                iconBg: "bg-indigo-50 border-indigo-100",
+                title: "Organized Notes & Videos",
+                desc: "Browse cleanly grouped chapters and topics with direct access to PDF notes and curated lecture links.",
               },
               {
-                icon: <FileText className="w-10 h-10 text-pink-400" />,
-                title: "PYQ Access",
-                desc: "Find previous year questions quickly and boost your exam preparation.",
+                icon: <FileText className="w-6 h-6 text-pink-600" />,
+                iconBg: "bg-pink-50 border-pink-100",
+                title: "Past Year Questions (PYQs)",
+                desc: "Quickly open previous year question papers right from each subject to spot key patterns and prepare smarter.",
               },
               {
-                icon: <Users className="w-10 h-10 text-purple-400" />,
-                title: "Community Driven",
-                desc: "Join a hub of learners sharing knowledge and collaborating together.",
+                icon: <Sparkles className="w-6 h-6 text-violet-600" />,
+                iconBg: "bg-violet-50 border-violet-100",
+                title: "Neo AI Study Buddy",
+                desc: "Stuck on a concept or problem? Ask Neo for short, step-by-step explanations, examples, and pseudo-code.",
               },
-            ].map((feature, idx) => (
+            ].map((feature) => (
               <div
-                key={idx}
-                className="p-8 bg-gray-900 rounded-2xl shadow-lg hover:shadow-2xl hover:bg-gray-800 transition"
+                key={feature.title}
+                className="bg-white border border-slate-200 rounded-2xl p-7 shadow-xs hover:shadow-md hover:border-indigo-200 transition-all"
               >
-                {feature.icon}
-                <h4 className="text-xl font-semibold mt-4">{feature.title}</h4>
-                <p className="text-gray-400 mt-2">{feature.desc}</p>
+                <div
+                  className={`w-12 h-12 rounded-xl border flex items-center justify-center ${feature.iconBg}`}
+                >
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mt-5">
+                  {feature.title}
+                </h3>
+                <p className="text-slate-600 mt-2.5 text-sm leading-relaxed">
+                  {feature.desc}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* About Us Section */}
-        <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <h3 className="text-3xl font-bold mb-6">About Us</h3>
-            <p className="text-gray-300 leading-relaxed">
-              At <span className="text-indigo-400 font-semibold">?QueHUB</span>, 
-              our mission is simple: to bring together all the resources students need in one place.  
-              No more scattered notes, lost links, or endless searching.  
-              We are building a <strong>hub of accessibility and collaboration</strong> for learners everywhere.
-            </p>
-            <ul className="mt-6 space-y-3 text-gray-300">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-green-400" /> Trusted by students across universities
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-green-400" /> Easy-to-use interface for quick access
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-green-400" /> Built for the community, by the community
-              </li>
-            </ul>
-          </div>
+        <section id="about" className="bg-white border-t border-slate-200/80 py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                About QueHUB
+              </span>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">
+                Built for students, by students
+              </h2>
+              <p className="mt-4 text-slate-600 leading-relaxed">
+                At <strong className="text-slate-900">QueHUB</strong>, our mission is
+                simple: bring together the academic resources engineering students rely on
+                in one organized place. No more lost Drive links, cluttered group chats,
+                or endless searching before exams.
+              </p>
 
-          <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
-              alt="Team collaboration"
-              className="rounded-2xl shadow-lg"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 to-pink-500/20 rounded-2xl"></div>
+              <ul className="mt-6 space-y-3">
+                {[
+                  "Structured by academic year, subject, chapter, and topic",
+                  "Fast, clean light interface built for long study sessions",
+                  "Integrated AI tutor tailored for B.Tech / engineering doubts",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-slate-700 text-sm sm:text-base"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex items-center gap-3 text-sm text-slate-500">
+                <div className="w-9 h-9 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                  <Users className="w-4 h-4" />
+                </div>
+                <span>Helping college learners study smarter every semester.</span>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-lg bg-slate-100">
+                <img
+                  src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+                  alt="Students studying together"
+                  className="w-full h-80 sm:h-96 object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </section>
+      </main>
 
-        {/* Footer */}
-        <Footer />
-      </div>
-
-      {/* Bottom bar */}
-      <div className="bg-gray-950 border-t border-gray-800 py-6 flex justify-center items-center text-gray-400 text-sm">
-        {isAuthenticated && user ? (
-          <span>Welcome, {user.firstname} 👋</span>
-        ) : (
-          <span>© 2025 QueHUB. Luxury learning, simplified.</span>
-        )}
-      </div>
-    </>
+      <Footer />
+    </div>
   );
 }

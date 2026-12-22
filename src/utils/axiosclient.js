@@ -1,11 +1,14 @@
 import axios from "axios";
 
+const baseURL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(
+  /\/$/,
+  ""
+);
+
 const axiosclient = axios.create({
-  baseURL: "https://quehub-backend.vercel.app",
+  baseURL,
   withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-  },
+  headers: { "Content-Type": "application/json" },
 });
 
 export default axiosclient;

@@ -1,37 +1,32 @@
 export default function About() {
   return (
-    <>
-      <div className="flex justify-between w-[80vw] container mx-auto gap-4">
-        {/* Circle Gradient Graphic */}
-        <div className="h-[500px] w-[500px] border-white border-4 bg-gradient-to-b from-pink-500 to-purple-500 rounded-full hover:shadow-[0_0_20px_rgba(236,72,153,0.8)]
-          hover:scale-110 transform transition-all duration-500 ease-out overflow-hidden">
-          
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="grid md:grid-cols-2 gap-10 items-center bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
           <img
-            className="h-full w-full object-cover rounded-full"
-            src="https://img.freepik.com/free-photo/businessmen-working-strategic-planning_53876-97634.jpg?ga=GA1.1.1722521065.1748547731&semt=ais_hybrid&w=740&q=80"
-            alt="Team working"
+            className="w-full h-72 sm:h-80 object-cover"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+            alt="Students collaborating on QueHUB"
+            loading="lazy"
           />
-        </div> 
+        </div>
 
-        {/* About Text */}
-        <div className="text-[22px] text-white font-light font-sans w-[50vw] mt-20 leading-relaxed">
+        <div className="text-slate-700 leading-relaxed space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            About QueHUB
+          </h2>
           <p>
-            We are a group of passionate 3rd-year Computer Science and IT students who built this
-            platform as part of our initiative to make exam preparation faster, smarter, and more
-            accessible for everyone.  
-            <br /><br />
-            Our mission is simple — to bring all essential resources like previous year question
-            papers, important topics, AI-powered doubt solving, and well-structured notes into one
-            convenient place.  
-            <br /><br />
-            We believe that with the right tools, students can spend less time searching for study
-            material and more time focusing on learning. This project is our way of helping you
-            study efficiently and succeed with confidence.
+            We are a group of passionate Computer Science and IT students who built
+            QueHUB to make exam preparation faster, smarter, and more accessible for
+            everyone.
+          </p>
+          <p>
+            Our mission is simple — bring essential resources like previous year
+            question papers, important topics, AI-powered doubt solving, and
+            well-structured notes into one clean, distraction-free place.
           </p>
         </div>
       </div>
-    </>
+    </section>
   );
 }
-
-
